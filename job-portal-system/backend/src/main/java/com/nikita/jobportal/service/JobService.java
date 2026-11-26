@@ -32,12 +32,17 @@ public class JobService {
     existingJob.setTitle(updatedJob.getTitle());
     existingJob.setDescription(updatedJob.getDescription());
     existingJob.setCompanyName(updatedJob.getCompanyName());
-    existingJob.setLocation(updatedJob.setLocation());
+    existingJob.setLocation(updatedJob.getLocation());
     existingJob.setSalary(updatedJob.getSalary());
     existingJob.setJobType(updatedJob.getJobType());
     existingJob.setExperienceLevel(updatedJob.getExperienceLevel());
 
     return jobRepository.save(existingJob);
+  }
+
+  public void deleteJob(Long id) {
+    Job job = jobRepository.findById(id).orElseThrow(() -> new RuntimeException("Job not found"));
+    jobRepository.delete(job);
   }
   
 }
