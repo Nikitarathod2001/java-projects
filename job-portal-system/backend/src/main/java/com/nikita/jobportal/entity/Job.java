@@ -26,6 +26,10 @@ public class Job {
   private String jobType;
   private String experienceLevel;
 
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "recruiter_id", nullable = false)
+  private User recruiter;
+
   public Job() {}
 
   public Long getId() {
@@ -90,6 +94,14 @@ public class Job {
 
   public void setExperienceLevel(String experienceLevel) {
     this.experienceLevel = experienceLevel;
+  }
+
+  public User getRecruiter() {
+    return recruiter;
+  }
+
+  public void setRecruiter(User recruiter) {
+    this.recruiter = recruiter;
   }
   
 }
