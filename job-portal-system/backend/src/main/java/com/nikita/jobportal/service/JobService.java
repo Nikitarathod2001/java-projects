@@ -8,6 +8,8 @@ import java.util.List;
 import com.nikita.jobportal.entity.User;
 import com.nikita.jobportal.repository.UserRepository;
 
+import org.springframework.transaction.annotation.Transactional;
+
 @Service
 public class JobService {
 
@@ -31,6 +33,7 @@ public class JobService {
     return jobRepository.findAll();
   }
 
+  @Transactional(readOnly = true)
   public Job getJobById(Long id) {
     return jobRepository.findById(id).orElseThrow(() -> new RuntimeException("Job not found."));
   }
