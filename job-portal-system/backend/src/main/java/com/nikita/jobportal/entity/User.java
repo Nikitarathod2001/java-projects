@@ -2,6 +2,9 @@ package com.nikita.jobportal.entity;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity 
 @Table(name = "users")
 public class User {
@@ -24,6 +27,9 @@ public class User {
 
   @Column(nullable = false)
   private String role;
+
+  @OneToMany(mappedBy = "recruiter")
+  private List<Job> jobs = new ArrayList<>();
 
   public User() {}
 
@@ -74,6 +80,14 @@ public class User {
 
   public void setRole(String role) {
     this.role = role;
+  }
+
+  public List<Job> getJobs() {
+    return jobs;
+  }
+
+  public void setJobs(List<Job> jobs) {
+    this.jobs = jobs;
   }
   
 }
