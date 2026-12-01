@@ -76,5 +76,29 @@ public class JobApplication {
   public void setAppliedAt(LocalDateTime appliedAt) {
     this.appliedAt = appliedAt;
   }
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "candidate_id", nullable = false)
+  private User candidate;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "job_id", nullable = false)
+  private Job job;
+
+  public User getCandidate() {
+    return candidate;
+  }
+
+  public void setCandidate(User candidate) {
+    this.candidate = candidate;
+  }
+
+  public Job getJob() {
+    return job;
+  }
+
+  public void setJob(Job job) {
+    this.job = job;
+  }
   
 }
