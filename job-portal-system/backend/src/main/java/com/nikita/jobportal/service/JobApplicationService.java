@@ -8,6 +8,8 @@ import com.nikita.jobportal.repository.JobRepository;
 import com.nikita.jobportal.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class JobApplicationService {
 
@@ -34,6 +36,22 @@ public class JobApplicationService {
     application.setJob(job);
 
     return applicationRepository.save(application);
+  }
+
+  public List<JobApplication> getAllApplications() {
+    return applicationRepository.findAll();
+  }
+
+  public JobApplication getApplicationById(Long id) {
+    return applicationRepository.findById(id).orElseThrow(() -> new RuntimeException("Application not found"));
+  }
+
+  public List<JobApplication> getApplicationsByCandidate(Long candidateId) {
+    return applicationRepository.findByCandidate_Id(candidateId);
+  }
+
+  public List<JobApplication> getApplicationsByJob(Long jobId) {
+    return applicationRepository.findByJob_Id(jobId);
   }
   
 }
